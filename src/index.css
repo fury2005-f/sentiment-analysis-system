@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background-color: #F5F3EE; /* Off-white background */
+  color: #111111; /* Dark text */
+  font-family: 'Space Grotesk', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Global noise overlay using an inline SVG filter at 0.05 opacity */
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  opacity: 0.045; /* approx 0.05 */
+  z-index: 9999;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+/* Custom transitions and interactive utilities */
+.btn-premium {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), color 0.4s, border-color 0.4s;
+  z-index: 10;
+}
+
+.btn-premium:hover {
+  transform: scale(1.03);
+}
+
+.btn-premium .btn-slide {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  z-index: -1;
+}
+
+.btn-premium:hover .btn-slide {
+  transform: translateX(100%);
+}
+
+.link-lift {
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.link-lift:hover {
+  transform: translateY(-1px);
+}
+
+/* Custom rounded corner utility rules */
+.rounded-premium-lg {
+  border-radius: 3rem;
+}
+
+.rounded-premium-md {
+  border-radius: 2rem;
+}
+
+/* Smooth layout behaviors */
+html {
+  scroll-behavior: smooth;
+}
