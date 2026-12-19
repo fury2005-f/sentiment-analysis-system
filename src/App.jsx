@@ -50,7 +50,7 @@ export default function App() {
   const chartInstanceRef = useRef(null);
 
   // API base URL
-  const API_URL = "http://localhost:5000/api";
+  const API_URL = "/api"; // same origin; vite.config.js proxies it in development
 
   // 1. Fetch Backend Data
   useEffect(() => {
@@ -1091,7 +1091,7 @@ export default function App() {
                 <li>Server: Flask WSGI</li>
                 <li>Database: SQLite3</li>
                 <li>Language: Python 3 / JS</li>
-                <li>Host: localhost:5000</li>
+                <li>Host: Vercel serverless</li>
               </ul>
             </div>
 

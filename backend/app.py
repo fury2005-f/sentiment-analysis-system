@@ -13,10 +13,14 @@ DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'posts.db')
 # Setup VADER or custom fallback
 try:
     import nltk
+    import tempfile
+    # serverless hosts only allow writes to the temp folder
+    nltk_dir = os.path.join(tempfile.gettempdir(), 'nltk_data')
+    nltk.data.path.append(nltk_dir)
     try:
         nltk.data.find('sentiment/vader_lexicon.zip')
     except LookupError:
-        nltk.download('vader_lexicon', quiet=True)
+        nltk.download('vader_lexicon', download_dir=nltk_dir, quiet=True)
     from nltk.sentiment.vader import SentimentIntensityAnalyzer
     sia = SentimentIntensityAnalyzer()
     use_vader = True
